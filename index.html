@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browser-based playing cards and poker trainer" />
+  <link rel="icon" type="image/svg+xml" href="./assets/suit_spade.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/structural.css" />
+  <link rel="stylesheet" href="./css/cards.css" />
+  <link rel="stylesheet" href="./css/seats.css" />
+  <link rel="stylesheet" href="./css/trainer.css" />
+  <title>Hold 'Em</title>
+</head>
+<body>
+<main>
+  <div class="container trainer-header">
+    <h1>Texas Hold 'em</h1>
+    <form action="./holdem.html"><input type="submit" value="Play Hold 'em" /></form>
+  </div>
+  <section id="trainer" aria-label="Poker trainer">
+    <div class="trainer-toolbar">
+      <h2>Poker trainer</h2>
+      <button id="toggleFourColorBtn" type="button" aria-pressed="false">Four Color</button>
+    </div>
+    <div class="trainer-toolbar">
+      <label for="trainer-mode">Practice mode</label>
+      <select id="trainer-mode">
+        <option value="mixed">Mixed practice</option><option value="combos">Combo counting</option><option value="odds">Required equity / pot odds</option><option value="equity">Actual equity</option><option value="ev">Expected value</option><option value="river">Full river decisions</option>
+      </select>
+      <span id="trainer-score">0 / 0 correct</span>
+    </div>
+    <div class="trainer-spot">
+      <h3 id="trainer-title"></h3>
+      <p id="trainer-description"></p>
+      <div hidden><h4>Your hand</h4><div class="trainer-cards" id="trainer-hero"></div></div>
+      <div hidden><h4>Board</h4><div class="trainer-cards" id="trainer-board"></div></div>
+    </div>
+    <p id="trainer-progress"></p>
+    <h3 id="trainer-question"></h3>
+    <div id="trainer-answers"></div>
+    <p id="trainer-feedback" role="status" aria-live="polite"></p>
+    <div class="trainer-toolbar">
+      <button id="trainer-next" type="button" disabled>Next question</button>
+      <button id="trainer-skip" type="button">Skip spot</button>
+      <button id="trainer-reset" type="button">Reset score</button>
+    </div>
+  </section>
+  <details class="trainerReference">
+      <summary>Calculation Reference</summary>
+
+      <h3>Combo Counting</h3>
+      <table>
+          <thead>
+              <tr>
+                  <th>Hand Type</th>
+                  <th>Formula</th>
+                  <th>Unblocked</th>
+              </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td>Pocket Pair</td>
+                  <td>n × (n − 1) / 2</td>
+                  <td>6</td>
+              </tr>
+              <tr>
+                  <td>Unpaired</td>
+                  <td>Available A × Available B</td>
+                  <td>16</td>
+              </tr>
+              <tr>
+                  <td>Suited</td>
+                  <td>Count available matching suits</td>
+                  <td>4</td>
+              </tr>
+              <tr>
+                  <td>Offsuit</td>
+                  <td>Total Combos − Suited Combos</td>
+                  <td>12</td>
+              </tr>
+          </tbody>
+      </table>
+
+      <h3>Blocked Pocket Pairs</h3>
+      <table>
+          <tr>
+              <th>Blocked Cards</th>
+              <th>Remaining Combos</th>
+          </tr>
+          <tr><td>0</td><td>6</td></tr>
+          <tr><td>1</td><td>3</td></tr>
+          <tr><td>2</td><td>1</td></tr>
+          <tr><td>3+</td><td>0</td></tr>
+      </table>
+
+      <h3>Required Equity</h3>
+      <code>Call / (Current Pot + Call) × 100</code>
+      <p>Current pot includes the opponent's bet.</p>
+
+      <h3>Actual Equity</h3>
+      <code>(Winning Combos + Tied Combos / 2) 
+          / Total Combos × 100</code>
+      <p>Total Combos = Wins + Losses + Ties</p>
+
+      <h3>Expected Value (EV)</h3>
+      <code>Equity × (Current Pot + Call) − Call</code>
+      <p>Use equity as a decimal, e.g. 35% = 0.35.</p>
+
+      <h3>Call or Fold</h3>
+      <p>Actual Equity &gt; Required Equity = Call</p>
+      <p>Actual Equity &lt; Required Equity = Fold</p>
+      <p>Actual Equity = Required Equity = Break Even</p>
+
+      <h3>Common Bet Sizes</h3>
+      <table>
+          <tr>
+              <th>Opponent Bet</th>
+              <th>Required Equity</th>
+          </tr>
+          <tr><td>25% Pot</td><td>16.7%</td></tr>
+          <tr><td>33% Pot</td><td>20%</td></tr>
+          <tr><td>50% Pot</td><td>25%</td></tr>
+          <tr><td>66% Pot</td><td>28.6%</td></tr>
+          <tr><td>75% Pot</td><td>30%</td></tr>
+          <tr><td>100% Pot</td><td>33.3%</td></tr>
+          <tr><td>150% Pot</td><td>37.5%</td></tr>
+          <tr><td>200% Pot</td><td>40%</td></tr>
+      </table>
+  </details>
+  <footer><p id="footer">&#169 jackmadethat.github.io</p></footer>
+</main>
+<!-- Only load shared helpers; script.js starts the live table and requires its DOM. -->
+<script src="./scripts/environment.js"></script>
+<script src="./scripts/rendering.js"></script>
+<script src="./scripts/showdown.js"></script>
+<script src="./scripts/trainer.js"></script>
+</body>
+</html>

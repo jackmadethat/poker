@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browser-based playing cards" /> 
+
+    <link rel="icon" type="image/svg+xml" href="./assets/suit_spade.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="./css/holdemstructural.css" />
+    <link rel="stylesheet" type="text/css" href="./css/cards.css" />
+    <link rel="stylesheet" type="text/css" href="./css/seats.css" />
+
+    <title>Hold 'Em</title>
+    <!-- try onthefelt.app -->
+  </head>
+
+  <body>
+    <main>
+      <div id="container">
+
+        <div id="playArea">
+          <div id="matBG"></div>
+          <div id="seat1" class="seat pointer" onclick="setDealer(1)">
+            <p id="seat1Name" class="playerName">Bot 1</p>
+            <p id="seat1Chips" class="playerChips">1000</p>
+            <p id="seat1Status" class="playerStatus">-</p>
+            <p id="seat1Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat1Cards" class="seatCards">
+              <div id="seat1Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat1Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="seat2" class="seat pointer" onclick="setDealer(2)">
+            <p id="seat2Name" class="playerName">Bot 2</p>
+            <p id="seat2Chips" class="playerChips">1000</p>
+            <p id="seat2Status" class="playerStatus">-</p>
+            <p id="seat2Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat2Cards" class="seatCards">
+              <div id="seat2Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat2Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="seat3" class="seat pointer" onclick="setDealer(3)">
+            <p id="seat3Name" class="playerName">Bot 3</p>
+            <p id="seat3Chips" class="playerChips">1000</p>
+            <p id="seat3Status" class="playerStatus">-</p>
+            <p id="seat3Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat3Cards" class="seatCards">
+              <div id="seat3Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat3Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="seat4" class="seat pointer" onclick="setDealer(4)">
+            <p id="seat4Name" class="playerName">You</p>
+            <p id="seat4Chips" class="playerChips">1000</p>
+            <p id="seat4Status" class="playerStatus">-</p>
+            <p id="seat4Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat4Cards" class="seatCards">
+              <div id="seat4Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat4Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="seat5" class="seat pointer" onclick="setDealer(5)">
+            <p id="seat5Name" class="playerName">Bot 4</p>
+            <p id="seat5Chips" class="playerChips">1000</p>
+            <p id="seat5Status" class="playerStatus">-</p>
+            <p id="seat5Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat5Cards" class="seatCards">
+              <div id="seat5Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat5Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="seat6" class="seat pointer" onclick="setDealer(6)">
+            <p id="seat6Name" class="playerName">Bot 5</p>
+            <p id="seat6Chips" class="playerChips">1000</p>
+            <p id="seat6Status" class="playerStatus">-</p>
+            <p id="seat6Stake" class="playerStake">Stake: <span class="stakeVal">0</span></p>
+            <div id="seat6Cards" class="seatCards">
+              <div id="seat6Card1" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+              <div id="seat6Card2" class="hidden">
+                <div class="card redCard">
+                  <div class="cardBack BGchecker"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="D" class="tokenSeat1">D</div>
+          <div id="SB" class="tokenSeat2">SB</div>
+          <div id="BB" class="tokenSeat3">BB</div>
+        </div>
+
+        <div id="playCards"></div>
+        <p id="blinds">SB: 10 / BB: 20</p>
+        <p id="pot">Pot: 0</p>
+
+        <div id="cardBackArea"></div>
+
+        <p id="messageLine">Texas Hold 'em</p>
+
+        <div id="buttonBox">
+          <div id="primaryActionArea">
+            <button id="holdemButton" onclick="startGameButtons()">New Hand</button>
+            <div id="gameButtons" class="controlHidden">
+              <div>
+                <button id="action-check" onclick="playerAction('check')">Check</button>
+                <button id="action-call" onclick="playerAction('call')">Call</button>
+              </div>
+              <div>
+                <button id="action-raise" onclick="playerAction('raise')">Raise</button>
+                <input type="number" id="bet" name="bet" min="1" step="1" />
+              </div>
+              <div>
+                <button id="action-allin" onclick="playerAction('allin')">All In</button>
+                <button id="action-fold" onclick="playerAction('fold')">Fold</button>
+              </div>
+            </div>
+          </div>
+          <br />
+          <button onclick="resetDeck()">Reset</button>
+          <br /><br />
+          <button id="showCardsBtn" onclick="toggleDevArea()">Show Cards</button>
+        </div>
+
+        <div id="deckArea" class="hidden"></div>
+        <div id="discardArea" class="hidden"></div>
+
+      </div>
+      <br /><br />
+      <footer>
+        <p id="footer">&#169 jackmadethat.github.io</p>
+      </footer>
+
+    </main>
+
+    <script type="text/javascript" src="./scripts/environment.js"></script>
+    <script type="text/javascript" src="./scripts/deck.js"></script>
+    <script type="text/javascript" src="./scripts/rendering.js"></script>
+    <script type="text/javascript" src="./scripts/table.js"></script>
+    <script type="text/javascript" src="./scripts/bots.js"></script>
+    <script type="text/javascript" src="./scripts/showdown.js"></script>
+    <script type="text/javascript" src="./scripts/script.js"></script>
+  </body>
+</html>

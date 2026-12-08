@@ -1,0 +1,99 @@
+:root {
+    --redpipBG: rgba(0, 0, 0, 0.3);
+    --blackpipBG: rgba(0, 0, 0, 0.4);
+}
+
+.card {
+    width: 35px;
+    height: 55px;
+    margin: 3px;
+    border-radius: 10%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.cardBack {
+    display: inline-block;
+    width: 35px;
+    height: 55px;
+    clip-path: polygon(0% 0%, 82% 0%, 82% 88%, 0% 88%);
+    margin: 3px;
+    mask-repeat: repeat;
+    mask-size: 7px 7px;
+    mask-position: 1px 1px;
+    background-color: var(--redpipBG);
+}
+
+.cardValue {
+    color: #fff;
+    position: relative;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.7rem;
+    top: -27px;
+    z-index: 99;
+}
+
+.cardPip {
+    position: relative;
+    top: -75px;
+    left: 15px;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+}
+
+.blackCard {
+    border: 2px solid rgb(31, 31, 31);
+    background-color: rgb(58, 58, 58);
+}
+
+.redCard {
+    border: 2px solid rgb(163, 0, 0);
+    background-color: rgb(148, 0, 0);
+}
+
+.blueCard {
+    border: 2px solid rgb(25, 66, 139);
+    background-color: rgb(34, 87, 181);
+}
+
+.greenCard {
+    border: 2px solid rgb(25, 91, 48);
+    background-color: rgb(37, 128, 68);
+}
+
+.heart {
+    background-color: var(--redpipBG);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 347.71 371.68"><path fill="black" d="M171.5,370.59c-.34-.62-1.82-5.09-3.28-9.93-9.25-30.71-26.43-61.8-55.2-99.91-10.81-14.32-20.98-27-48.49-60.44-31.85-38.72-40.97-51.12-50.19-68.23-5.44-10.1-11.08-25.47-12.93-35.26-1.85-9.78-1.88-25.77-.06-34.09C8.75,28.88,38.82,3.34,74.78.36c41.19-3.41,76.23,17.4,94.64,56.21l4.11,8.66,3.1-6.85c4.6-10.17,9.02-17.05,16.5-25.63C212.15,10.9,234.8.2,262.08.16c12.22-.02,19.22,1,29.64,4.29,15.57,4.93,27.3,12.6,37.74,24.71,27.21,31.55,23.99,74.54-9.53,127.19-7.82,12.28-21.93,30.45-41.33,53.23-22.34,26.23-33.26,39.56-44.44,54.27-26.79,35.24-44.81,67.26-54.72,97.24-1.51,4.57-3.1,8.84-3.52,9.47-.99,1.48-3.6,1.49-4.41.03h0Z"/></svg>') center / contain no-repeat;
+}
+
+.spade {
+    background-color: var(--blackpipBG);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309.78 371.73"><path fill="black" d="M52.18,128.47c-122.08,124.72-2.41,215.19,94.11,155.65-18.22,64.97-28.25,70.08-39.31,87.19h104.21c-13.38-17.28-27.43-22.22-41.66-86.82,98.55,56.61,202.41-42.11,93.06-156.02C191.08,65.91,163.32,8.8,157.39.69c-5.69,6.76-39.21,66.38-105.21,127.77h0Z"/></svg>') center / contain no-repeat;
+}
+
+.diamond {
+    background-color: var(--redpipBG);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 253.04 371.68"><path fill="black" d="M126.52,0C87.82,64.4,44.26,126.34,0,185.84c46.35,59.49,90.6,121.44,126.52,185.84,37.31-65.62,78.09-128.18,126.52-185.84C206,126.34,163.13,63.17,126.52,0h0Z"/></svg>') center / contain no-repeat;
+}
+
+.club {
+    background-color: var(--blackpipBG);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320.36 371.69"><path fill="black" d="M128.83,160.39c-58.81-28.09-145.33,5.42-124.86,81.01,19.95,73.67,106.09,57.5,135.88,12.66-12.43,85.02-34.25,98.26-47.33,116.72h138.88c-14.07-19.74-39.62-31.7-54.61-117.89,30.02,44.77,120.25,60.29,139.91-12.32,19.34-71.42-67.83-112.1-125.8-79.76C246.49,123.49,266.45.91,161.17.91s-88.58,124.98-32.34,159.49Z"/></svg>') center / contain no-repeat;
+}
+
+.BGdiamond {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect x="111.5" y="122.81" width="577" height="554.37" transform="translate(400 -165.69) rotate(45)" fill="black"/></svg>');
+}
+
+.BGdiagonal {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><polygon points="800 0 0 800 0 0 800 0" fill="black"/></svg>');
+}
+
+.BGchecker {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="400" height="400" fill="black"/><rect x="400.5" y="400.5" width="399.5" height="399.5" fill="black"/></svg>');
+}
+
+.BGblank {
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="black"/></svg>');
+}

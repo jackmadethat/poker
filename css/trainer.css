@@ -1,0 +1,206 @@
+.trainer-header { 
+    text-align: center; 
+    margin: 32px auto 24px; 
+}
+
+#trainer { 
+    max-width: 760px; 
+    margin: 24px auto 50px; 
+    padding: 24px; 
+    background: rgba(10,20,14,.85); 
+    border: 1px solid #607464; 
+    border-radius: 14px; 
+    box-shadow: 0 10px 36px #0005; 
+}
+
+#trainer * { 
+    box-sizing: border-box; 
+}
+
+#trainer .card { 
+    box-sizing: content-box; 
+}
+
+#trainer h2,#trainer h3,#trainer h4 { 
+    margin: 8px 0; 
+}
+
+.trainer-toolbar { 
+    display: flex; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 12px; 
+    margin: 12px 0; 
+}
+
+.trainer-toolbar h2 { 
+    margin-right: auto!important; 
+}
+
+#trainer-score { 
+    margin-left: auto; 
+    color: #b9d4bc; 
+    font-size: .9rem; 
+}
+
+.trainer-spot { 
+    background: #ffffff08; 
+    border: 1px solid #ffffff20; 
+    border-radius: 10px; 
+    padding: 16px; 
+    margin: 20px 0; 
+}
+
+#trainer p { 
+    line-height: 1.55; 
+}
+
+.trainer-cards { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 3px; 
+}
+
+#trainer-answers { 
+    display: grid; 
+    grid-template-columns: repeat(2,minmax(0,1fr)); 
+    gap: 10px; 
+    margin: 16px 0; 
+}
+
+#trainer button,#trainer select { 
+    font: inherit; 
+    color: #fff; 
+    background: #23392c; 
+    border: 1px solid #627867; 
+    border-radius: 7px; 
+    padding: 10px 14px; 
+}
+
+#trainer button:not(:disabled) { 
+    cursor: pointer; 
+}
+
+#trainer button:hover:not(:disabled) { 
+    background: #385644; 
+}
+
+#trainer button:disabled { 
+    opacity: .65; 
+    cursor: default; 
+}
+
+#trainer button.trainer-correct { 
+    background: #225e3a; 
+    border-color: 80d6a2; 
+    opacity: 1; 
+}
+
+#trainer button.trainer-wrong { 
+    background: #742d32; 
+    border-color: #e59a9a; 
+    opacity: 1; 
+}
+
+#trainer button:focus-visible,#trainer select:focus-visible { 
+    outline: 2px solid #d5e9d7; 
+    outline-offset: 3px; 
+}
+
+#trainer-progress { 
+    color: #b9d4bc; 
+    font-size: .9rem; 
+}
+
+#trainer-feedback { 
+    min-height: 3em; 
+    color: #e2e9df; 
+}
+
+#trainer-next:not(:disabled) { 
+    background: #416d4c; 
+}
+
+#trainer.trainer-four-color .card:has(.diamond) { 
+    background: #2257b5; 
+    border-color: #19428b; 
+}
+
+#trainer.trainer-four-color .card:has(.club) { 
+    background: #258044; border-color:#195b30; 
+}
+
+#trainer #toggleFourColorBtn[aria-pressed="true"] { 
+    background: #416d4c; 
+}
+
+@media(max-width:600px) { 
+    #trainer { 
+        margin: 16px 10px; 
+        padding: 16px; 
+    } 
+    #trainer-score { 
+        margin-left: 0; 
+    } 
+}
+
+.trainerReference {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px; 
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    background-color: #ffffff05;
+    border: 1px solid #ffffff20;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 14px;
+    max-width: 800px;
+}
+
+.trainerReference summary {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    user-select: none;
+}
+
+.trainerReference h3 {
+    margin: 24px 0 10px;
+    font-size: 15px;
+}
+
+.trainerReference table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.trainerReference th,
+.trainerReference td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.trainerReference th {
+    background-color: #ffffff08;
+    font-weight: 600;
+}
+
+.trainerReference code {
+    display: block;
+    padding: 14px;
+    background-color: #00000030;
+    border-left: 3px solid #6ba88c;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: normal;
+}
+
+.trainerReference p {
+    margin: 8px 0;
+    opacity: 0.8;
+    line-height: 1.5;
+}

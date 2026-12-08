@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527.68 246.48">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        opacity: .5;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #231f20;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1" data-name="Layer 1">
+    <path class="cls-1" d="M32.79,95.18C44.75,56.59,80.72,28.56,123.24,28.56h20.16"/>
+    <path class="cls-1" d="M143.58,217.92h-20.34c-42.63,0-78.68-28.17-90.54-66.92"/>
+    <line class="cls-2" x1="327.97" y1="217.92" x2="199.71" y2="217.92"/>
+    <path class="cls-1" d="M494.89,151.3c-11.96,38.59-47.93,66.61-90.45,66.61h-20.34"/>
+    <path class="cls-1" d="M384.09,28.56h20.34c42.48,0,78.43,27.98,90.42,66.52"/>
+    <line class="cls-2" x1="199.53" y1="28.56" x2="327.97" y2="28.56"/>
+  </g>
+  <g id="Layer_2" data-name="Layer 2">
+    <circle class="cls-3" cx="171.46" cy="28.74" r="28.06"/>
+    <circle class="cls-3" cx="28.56" cy="123.24" r="28.06"/>
+    <circle class="cls-3" cx="171.65" cy="217.92" r="28.06"/>
+    <circle class="cls-3" cx="499.11" cy="123.24" r="28.06"/>
+    <circle class="cls-3" cx="356.03" cy="28.56" r="28.06"/>
+    <circle class="cls-3" cx="356.03" cy="217.92" r="28.06"/>
+  </g>
+</svg>

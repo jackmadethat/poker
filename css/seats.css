@@ -1,0 +1,124 @@
+.tokenSeat1 {
+    top: 70px;
+    left: 590px;
+}
+
+.tokenSeat2 {
+    top: 240px;
+    left: 700px;
+}
+
+.tokenSeat3 {
+    top: 300px;
+    left: 460px;
+}
+
+.tokenSeat4 {
+    top: 300px;
+    left: 180px;
+}
+
+.tokenSeat5 {
+    top: 130px;
+    left: 70px;
+}
+
+.tokenSeat6 {
+    top: 70px;
+    left: 310px;
+}
+
+#seat1Stake {
+    top: 5px;
+    left: 0px;
+    text-align: center;
+}
+
+#seat2Stake {
+    top: -50px;
+    left: -95px;
+    text-align: right;
+}
+
+#seat3Stake {
+    top: -110px;
+    left: 0px;
+    text-align: center;
+}
+
+#seat4Stake {
+    top: -110px;
+    left: 0px;
+    text-align: center;
+}
+
+#seat5Stake {
+    top: -50px;
+    left: 95px;
+}
+
+#seat6Stake {
+    top: 5px;
+    left: 0px;
+    text-align: center;
+}
+
+#seat1 {
+    top: -144px;
+    left: 345px;
+}
+
+#seat2 {
+    top: 0px;
+    left: 480px;
+}
+
+#seat3 {
+    top: 143px;
+    left: 182px;
+}
+
+#seat4 {
+    top: 143px;
+    left: -181px;
+}
+
+#seat5 {
+    top: 0px;
+    left: -481px;
+}
+
+#seat6 {
+    top: -144px;
+    left: -345px;
+}
+
+#seat1Cards {
+    top: -190px;
+    left: -7px;
+}
+
+#seat2Cards {
+    top: -107px;
+    left: 90px;
+}
+
+#seat3Cards {
+    top: -23px;
+    left: -7px;
+}
+
+#seat4Cards {
+    top: -23px;
+    left: -7px;
+}
+
+#seat5Cards {
+    top: -107px;
+    left: -101px;
+}
+
+#seat6Cards {
+    top: -190px;
+    left: -7px;
+}
