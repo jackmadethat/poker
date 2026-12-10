@@ -1,0 +1,320 @@
+:root {
+    overflow-y: hidden;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    --noiseColor: rgba(0, 0, 0, 0.5);
+    --noiseOpacity: 1;
+    --noiseBlend: multiply;
+    --noiseSize: 1;
+}
+
+html {
+    background-color: #1f361f;
+    box-shadow: 0px 0px 370px 18px rgba(0,0,0,1) inset;
+}
+
+body {
+    height: 110vh;
+    margin: 0;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-color: var(--noiseColor, rgba(255, 255, 255, 0.25));
+    opacity: var(--noiseOpacity, 0.25);
+    mix-blend-mode: var(--noiseBlend, overlay);
+
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='3' stitchTiles='stitch'/%3E%3CfeGaussianBlur stdDeviation='0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    mask-repeat: repeat;
+    mask-size: var(--noiseSize, 100px 100px);
+}
+
+main {
+    font-family: "Roboto", sans-serif;
+    color: #FFF;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+}
+
+.hidden {
+    display: none;
+}
+
+#deckArea.hidden,
+#discardArea.hidden {
+    display: none;
+}
+
+.pointer:hover {
+    cursor: pointer;
+}
+
+#primaryActionArea {
+    position: relative;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#primaryActionArea.gameActive {
+    height: 120px;
+}
+
+#holdemButton,
+#gameButtons {
+    position: absolute;
+}
+
+#gameButtons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#gameButtons > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.controlHidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#bet {
+    width: 94px;
+    height: 26px;
+    text-align: right;
+    border-radius: 5px;
+    border: 1px solid rgb(133, 133, 133);
+}
+
+#bet:focus {
+    border: 1px solid rgb(50, 175, 0);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(50, 175, 0, 0.2);
+}
+
+#deckArea {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#discardArea {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#playArea {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    width: 800px;
+    min-width: 800px;
+    min-height: 400px;
+    margin-top: 150px;
+}
+
+#playCards {
+    position: relative;
+    top: -234px;
+    min-height: 70px;
+    width: 232px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: -230px;;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.25);  
+    border-radius: 10px;  
+}
+
+#pot {
+    text-align: center;
+    margin-bottom: 120px;
+}
+
+#blinds {
+    text-align: center;
+    font-size: 0.8em;
+    margin-top: 4px;
+    margin-bottom: -10px;
+    color: #ffffff70;
+}
+
+#messageLine {
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.seat {
+    position: relative;
+    width: 82px;
+    height: 82px;
+
+}
+
+.playerName {
+    position: relative;
+    text-align: center;
+    font-weight: bold;
+    padding: 0;
+    margin-top: 10px;
+}
+
+.playerChips {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: #4eaa10;
+    position: relative;
+    text-align: center;
+    font-size: 1.1em;
+    margin-top: -10px;
+    margin-bottom: -2px;
+}
+
+.playerStatus {
+    position: relative;
+    text-align: center;
+    color: #7e7e7e;
+    font-size: 0.8em;
+    margin-top: 5px;
+}
+
+.playerStake {
+    position: relative;
+    font-size: 0.8em;
+    text-align: left;
+}
+
+#cardBackArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0px auto;
+    min-height: 70px;
+}
+
+.seatCards {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 92px;
+    margin: 0px auto;
+    min-height: 65px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 7px;
+}
+
+#buttonBox {
+    text-align: center;
+    z-index: 99;
+}
+
+#footer {
+    text-align: center;
+    font-size: 0.7em;
+    color: #ffffff;
+    opacity: 0.1;
+}
+
+#matBG {
+    position: absolute;
+    z-index: -1;
+    width: 800px;
+    height: auto;
+    aspect-ratio: 527.68 / 246.48;
+    display: block;
+    background-color: rgb(255, 255, 255, 0.25);
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 527.68 246.48"><g opacity=".5" stroke="black" stroke-miterlimit="10" fill="none"><path d="M32.79,95.18C44.75,56.59,80.72,28.56,123.24,28.56h20.16"/><path d="M143.58,217.92h-20.34c-42.63,0-78.68-28.17-90.54-66.92"/><line x1="327.97" y1="217.92" x2="199.71" y2="217.92"/><path d="M494.89,151.3c-11.96,38.59-47.93,66.61-90.45,66.61h-20.34"/><path d="M384.09,28.56h20.34c42.48,0,78.43,27.98,90.42,66.52"/><line x1="199.53" y1="28.56" x2="327.97" y2="28.56"/></g><g stroke="black" stroke-miterlimit="10" fill="none"><circle cx="171.46" cy="28.74" r="28.06"/><circle cx="28.56" cy="123.24" r="28.06"/><circle cx="171.65" cy="217.92" r="28.06"/><circle cx="499.11" cy="123.24" r="28.06"/><circle cx="356.03" cy="28.56" r="28.06"/><circle cx="356.03" cy="217.92" r="28.06"/></g></svg>') center / contain no-repeat;
+}
+
+#D, #SB, #BB {
+    position: absolute;
+    border: 2px solid rgb(255, 255, 255, 0.486);
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    line-height: 1.6em;
+}
+
+.stakeVal {
+    color: rgb(190, 148, 10);
+}
+
+button, select { 
+    font: inherit; 
+    font-size: 1em;
+    color: #fff; 
+    background: #23392c; 
+    border: 1px solid #627867; 
+    border-radius: 7px; 
+    padding: 10px 14px;
+}
+
+button:not(:disabled) { 
+    cursor: pointer; 
+}
+
+button:hover:not(:disabled) { 
+    background: #385644; 
+}
+
+button:disabled { 
+    opacity: .65; 
+    cursor: default; 
+}
+
+button.trainer-correct { 
+    background: #225e3a; 
+    border-color: 80d6a2; 
+    opacity: 1; 
+}
+
+button.trainer-wrong { 
+    background: #742d32; 
+    border-color: #e59a9a; 
+    opacity: 1; 
+}
+
+button:focus-visible,#trainer select:focus-visible { 
+    outline: 2px solid #d5e9d7; 
+    outline-offset: 3px; 
+}
