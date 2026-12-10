@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" type="text/css" href="./css/holdemstructural.css" />
+    <link rel="stylesheet" type="text/css" href="./css/structural.css" />
     <link rel="stylesheet" type="text/css" href="./css/cards.css" />
     <link rel="stylesheet" type="text/css" href="./css/seats.css" />
 
@@ -168,7 +168,11 @@
           <br />
           <button onclick="resetDeck()">Reset</button>
           <br /><br />
-          <button id="showCardsBtn" onclick="toggleDevArea()">Show Cards</button>
+          <button id="toggleFourColorBtn" onclick="toggleFourColorDeck()">Four Color</button>
+          <button id="showCardsBtn" onclick="toggleCards()">Show Cards</button>
+          <br />
+          <br />
+          <form action="./index.html"><button type="submit" value="Trainer" >Trainer</button></form>
         </div>
 
         <div id="deckArea" class="hidden"></div>

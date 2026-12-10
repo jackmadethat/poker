@@ -292,6 +292,9 @@ const toggleCards = () => {
         deckArea.classList.remove('hidden');
     }
     cardToggle = !cardToggle;
+    showCardsBtn.innerText = cardToggle
+        ? "Hide Cards"
+        : "Show Cards";
 }
 
 const toggleFourColorDeck = () => {
@@ -327,6 +330,10 @@ const toggleFourColorDeck = () => {
         );
 
         card.classList.add(getCardColorClass(suit));
+
+        toggleFourColorBtn.innerText = fourColorDeck
+        ? "Four Color"
+        : "Two Color";
     });
 };
 

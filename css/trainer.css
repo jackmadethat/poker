@@ -68,45 +68,6 @@
     margin: 16px 0; 
 }
 
-#trainer button,#trainer select { 
-    font: inherit; 
-    color: #fff; 
-    background: #23392c; 
-    border: 1px solid #627867; 
-    border-radius: 7px; 
-    padding: 10px 14px; 
-}
-
-#trainer button:not(:disabled) { 
-    cursor: pointer; 
-}
-
-#trainer button:hover:not(:disabled) { 
-    background: #385644; 
-}
-
-#trainer button:disabled { 
-    opacity: .65; 
-    cursor: default; 
-}
-
-#trainer button.trainer-correct { 
-    background: #225e3a; 
-    border-color: 80d6a2; 
-    opacity: 1; 
-}
-
-#trainer button.trainer-wrong { 
-    background: #742d32; 
-    border-color: #e59a9a; 
-    opacity: 1; 
-}
-
-#trainer button:focus-visible,#trainer select:focus-visible { 
-    outline: 2px solid #d5e9d7; 
-    outline-offset: 3px; 
-}
-
 #trainer-progress { 
     color: #b9d4bc; 
     font-size: .9rem; 
@@ -127,7 +88,8 @@
 }
 
 #trainer.trainer-four-color .card:has(.club) { 
-    background: #258044; border-color:#195b30; 
+    background: #258044; 
+    border-color:#195b30; 
 }
 
 #trainer #toggleFourColorBtn[aria-pressed="true"] { 

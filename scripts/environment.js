@@ -6,6 +6,7 @@ const discardArea = document.getElementById('discardArea');
 const holdemBtn = document.getElementById('holdemButton');
 const gameButtons = document.getElementById('gameButtons');
 const showCardsBtn = document.getElementById('showCardsBtn');
+const toggleFourColorBtn = document.getElementById('toggleFourColorBtn');
 const primaryActionArea = document.getElementById('primaryActionArea');
 const blindsDisplay = document.getElementById('blinds');
 

@@ -5,6 +5,7 @@
     --noiseColor: rgba(0, 0, 0, 0.5);
     --noiseOpacity: 1;
     --noiseBlend: multiply;
+    --noiseSize: 1;
 }
 
 html {
@@ -13,6 +14,7 @@ html {
 }
 
 body {
+    height: 100vh;
     margin: 0;
     position: relative;
 }
@@ -46,10 +48,6 @@ main {
     display: none;
 }
 
-.center {
-    text-align: center;
-}
-
 #deckArea.hidden,
 #discardArea.hidden {
     display: none;
@@ -62,7 +60,6 @@ main {
 #primaryActionArea {
     position: relative;
     height: 40px;
-
     display: flex;
     justify-content: center;
     align-items: center;
@@ -117,9 +114,9 @@ main {
     align-items: center;
     width: 100%;
     max-width: 1000px;
+    margin-top: 20px;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 60px;
 }
 
 #discardArea {
@@ -144,11 +141,8 @@ main {
     align-items: center;
     width: 800px;
     min-width: 800px;
-    min-height: 200px;
-}
-
-.container {
-    text-align: center;
+    min-height: 400px;
+    margin-top: 150px;
 }
 
 #playCards {
@@ -251,16 +245,13 @@ main {
 #buttonBox {
     text-align: center;
     z-index: 99;
-    button {
-        width: 100px;
-        height: 30px;
-    }
 }
 
 #footer {
     text-align: center;
     font-size: 0.7em;
-    color: #ffffff48;
+    color: #ffffff;
+    opacity: 0.1;
 }
 
 #matBG {
@@ -286,4 +277,44 @@ main {
 
 .stakeVal {
     color: rgb(190, 148, 10);
+}
+
+button, select { 
+    font: inherit; 
+    font-size: 1em;
+    color: #fff; 
+    background: #23392c; 
+    border: 1px solid #627867; 
+    border-radius: 7px; 
+    padding: 10px 14px;
+}
+
+button:not(:disabled) { 
+    cursor: pointer; 
+}
+
+button:hover:not(:disabled) { 
+    background: #385644; 
+}
+
+button:disabled { 
+    opacity: .65; 
+    cursor: default; 
+}
+
+button.trainer-correct { 
+    background: #225e3a; 
+    border-color: 80d6a2; 
+    opacity: 1; 
+}
+
+button.trainer-wrong { 
+    background: #742d32; 
+    border-color: #e59a9a; 
+    opacity: 1; 
+}
+
+button:focus-visible,#trainer select:focus-visible { 
+    outline: 2px solid #d5e9d7; 
+    outline-offset: 3px; 
 }

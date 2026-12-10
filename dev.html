@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="Browser-based playing cards and poker trainer" />
+        <link rel="icon" type="image/svg+xml" href="./assets/suit_spade.svg" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="./css/structural.css" />
+        <link rel="stylesheet" href="./css/cards.css" />
+        <link rel="stylesheet" href="./css/seats.css" />
+        <link rel="stylesheet" href="./css/trainer.css" />
+        <link rel="stylesheet" href="./css/dev.css" />
+        <title>Development Page</title>
+    </head>
+    <body>
+        <main>
+        <div class="container trainer-header">
+            <h1>Development Page</h1>
+            <p>Prototyping new code and designs</p>
+            <form action="./index.html"><button type="submit" value="index" >Index</button></form>
+        </div>
+        <div>
+            <div id="newMat">
+                <div id="tableEdge">
+                    <div id="tableInnerEdge"></div>
+                </div>
+            </div>
+        </div>
+        <div id="gameButtons">
+            <button id="btn_Check" class="pushable">
+                <span class="shadow"></span>
+                <span class="edge"></span>
+                <span id="btn_CheckFront" class="front">Check</span>
+            </button>
+            <button id="btn_Call" class="pushable">
+                <span class="shadow"></span>
+                <span class="edge"></span>
+                <span id="btn_CallFront" class="front">Call</span>
+            </button>
+            <button id="btn_Raise" class="pushable disablePushable">
+                <span class="shadow"></span>
+                <span class="edge"></span>
+                <span id="btn_RaiseFront" class="front disableFront">Raise</span>
+            </button>
+            <button id="btn_Fold" class="pushable">
+                <span class="shadow"></span>
+                <span class="edge"></span>
+                <span id="btn_FoldFront" class="front fold">Fold</span>
+            </button>
+            <div class="raiseControls">
+                <div class="raiseSliderContainer">
+                    <input type="range"
+                        id="raiseslider"
+                        name="raiseslider"
+                        min="0"
+                        max="100"
+                        value="0" />
+                </div>
+                <div class="raiseNumberContainer">
+                    <input type="number"
+                        id="raiseamount"
+                        name="raiseamount"
+                        min="0"
+                        max="100"
+                        value="0" />
+                </div>
+            </div>
+        </div>
+        <!--
+        <div id="playArea" style="margin-top: 0px;">
+            <div id="matBG"></div>
+        </div>
+        -->
+        <footer><p id="footer">&#169 jackmadethat.github.io</p></footer>
+        </main>
+        <script src="./scripts/dev.js"></script>
+    </body>
+</html>
